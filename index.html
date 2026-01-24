@@ -2068,6 +2068,581 @@
                 transition-duration: 0.01ms !important;
             }
         }
+
+        /* ========== NEW INTERACTIVE ELEMENTS ========== */
+
+        /* Sound Toggle Button */
+        .sound-toggle {
+            position: fixed;
+            bottom: 120px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--purple-deep));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 998;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 25px rgba(78, 205, 196, 0.4);
+            border: 2px solid rgba(78, 205, 196, 0.5);
+        }
+
+        .sound-toggle:hover {
+            transform: translateY(-10px) scale(1.15) rotate(10deg);
+            box-shadow: 0 10px 40px rgba(78, 205, 196, 0.6);
+            border-color: rgba(78, 205, 196, 0.8);
+        }
+
+        .sound-toggle.muted {
+            background: linear-gradient(135deg, #666, #333);
+            border-color: rgba(100, 100, 100, 0.5);
+        }
+
+        /* Theme Switcher */
+        .theme-switcher {
+            position: fixed;
+            bottom: 120px;
+            left: 40px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 998;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 25px rgba(255, 107, 157, 0.4);
+            border: 2px solid rgba(255, 107, 157, 0.5);
+        }
+
+        .theme-switcher:hover {
+            transform: translateY(-10px) scale(1.15) rotate(-10deg);
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.6);
+            border-color: rgba(255, 107, 157, 0.8);
+        }
+
+        /* Floating Action Button Menu */
+        .fab-menu {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 997;
+        }
+
+        .fab-main {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-gold));
+            border: none;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 30px rgba(255, 107, 157, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .fab-main:hover {
+            transform: scale(1.2) rotate(90deg);
+            box-shadow: 0 10px 45px rgba(255, 107, 157, 0.7);
+        }
+
+        .fab-item {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.3);
+            border: 2px solid var(--accent-pink);
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(0, 0) scale(0);
+        }
+
+        .fab-item:hover {
+            background: var(--accent-pink);
+            transform: translate(0, 0) scale(1.1);
+            box-shadow: 0 5px 25px rgba(255, 107, 157, 0.5);
+        }
+
+        .fab-menu.active .fab-item {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .fab-menu.active .fab-item:nth-child(2) {
+            transform: translate(0, -100px) scale(1);
+            transition-delay: 0s;
+        }
+
+        .fab-menu.active .fab-item:nth-child(3) {
+            transform: translate(70px, -70px) scale(1);
+            transition-delay: 0.05s;
+        }
+
+        .fab-menu.active .fab-item:nth-child(4) {
+            transform: translate(100px, 0) scale(1);
+            transition-delay: 0.1s;
+        }
+
+        /* Card Modal */
+        .card-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--purple-dark) 0%, var(--card-purple) 100%);
+            border: 3px solid var(--card-border);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 80px rgba(139, 92, 246, 0.6);
+            position: relative;
+            backdrop-filter: blur(20px);
+            animation: modalPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalPopIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(-20deg);
+            }
+            50% {
+                transform: scale(1.05) rotate(5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 107, 157, 0.3);
+            border: 2px solid var(--accent-pink);
+            color: var(--text-light);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-pink);
+            transform: scale(1.2) rotate(90deg);
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .modal-card-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-card {
+            width: 200px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--card-purple) 0%, var(--purple-darker) 100%);
+            border: 4px solid var(--card-border);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.6);
+            animation: cardEntrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) rotateY(-90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotateY(0deg);
+            }
+        }
+
+        .modal-card:hover {
+            transform: scale(1.1) rotateY(15deg);
+            box-shadow: 0 30px 80px rgba(139, 92, 246, 0.8);
+        }
+
+        .modal-card-details h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            letter-spacing: 0.1em;
+        }
+
+        .modal-card-details p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .modal-stats {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .stat:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .stat span:first-child {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat span:last-child {
+            color: var(--accent-pink);
+            font-weight: 700;
+        }
+
+        .modal-action-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-gold));
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .modal-action-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.5);
+        }
+
+        .modal-action-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Game Preview Modal */
+        .game-preview-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(15px);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .game-preview-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .preview-content {
+            background: linear-gradient(135deg, var(--purple-dark) 0%, var(--card-purple) 100%);
+            border: 3px solid var(--card-border);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 20px 80px rgba(139, 92, 246, 0.6);
+            position: relative;
+            animation: modalPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .preview-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            letter-spacing: 0.1em;
+            text-align: center;
+        }
+
+        .battle-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .preview-hand {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .preview-card {
+            width: 180px;
+            height: 250px;
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .preview-card:hover {
+            transform: scale(1.1);
+        }
+
+        .preview-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .preview-card.flipped .preview-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .preview-card-front,
+        .preview-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            border: 3px solid var(--card-border);
+            padding: 15px;
+        }
+
+        .preview-card-front {
+            background: linear-gradient(135deg, var(--card-purple) 0%, var(--purple-darker) 100%);
+        }
+
+        .preview-card-back {
+            background: linear-gradient(135deg, var(--purple-deep) 0%, var(--card-purple) 100%);
+            transform: rotateY(180deg);
+            color: white;
+            text-align: center;
+        }
+
+        .card-back-pattern {
+            width: 80%;
+            height: 80%;
+            border: 2px dashed var(--accent-gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .card-back-pattern::before {
+            content: '🎴';
+        }
+
+        .preview-card-back h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.1em;
+        }
+
+        .preview-card-back p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .card-stats {
+            display: flex;
+            gap: 15px;
+            font-weight: 700;
+        }
+
+        .card-stats span {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .play-btn {
+            padding: 18px 50px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
+            border: 2px solid var(--text-light);
+            border-radius: 50px;
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 15px 50px rgba(78, 205, 196, 0.6);
+        }
+
+        .play-btn:active {
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(150px);
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-gold));
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            z-index: 2001;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.5);
+            border: 2px solid var(--text-light);
+            letter-spacing: 0.05em;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: all;
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e72);
+        }
+
+        .toast.info {
+            background: linear-gradient(135deg, #a78bfa, #7c3aed);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .sound-toggle,
+            .theme-switcher {
+                bottom: 80px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .fab-main {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .fab-item {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+
+            .modal-content,
+            .preview-content {
+                padding: 30px;
+            }
+
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-card {
+                width: 150px;
+                height: 220px;
+            }
+
+            .preview-card {
+                width: 140px;
+                height: 200px;
+            }
+        }
+    </style>
     </style>
 </head>
 <body>
@@ -2202,7 +2777,7 @@
        
         <div class="card-carousel">
             <div class="carousel-container">
-                <div class="game-card side left" data-tooltip="Battle System">
+                <div class="game-card side left" onclick="openCardModal('battle')" data-tooltip="Battle System">
                     <div class="card-corners">
                         <div class="corner top-left"></div>
                         <div class="corner top-right"></div>
@@ -2218,7 +2793,7 @@
                     </div>
                 </div>
 
-                <div class="game-card center" data-tooltip="Esports Ready">
+                <div class="game-card center" onclick="openCardModal('esports')" data-tooltip="Esports Ready">
                     <div class="card-corners">
                         <div class="corner top-left"></div>
                         <div class="corner top-right"></div>
@@ -2235,7 +2810,7 @@
                     </div>
                 </div>
 
-                <div class="game-card side right" data-tooltip="NFT Collection">
+                <div class="game-card side right" onclick="openCardModal('collect')" data-tooltip="NFT Collection">
                     <div class="card-corners">
                         <div class="corner top-left"></div>
                         <div class="corner top-right"></div>
@@ -2400,6 +2975,106 @@
     <!-- Back to Top Button -->
     <div class="back-to-top" id="backToTop" onclick="scrollToTop()" data-tooltip="Back to top">
         ↑
+    </div>
+
+    <!-- Sound Toggle Button -->
+    <div class="sound-toggle" id="soundToggle" data-tooltip="Toggle sound">
+        🔊
+    </div>
+
+    <!-- Theme Switcher -->
+    <div class="theme-switcher" id="themeSwitcher" data-tooltip="Toggle theme">
+        🌙
+    </div>
+
+    <!-- Card Modal -->
+    <div class="card-modal" id="cardModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCardModal()">&times;</button>
+            <div class="modal-body">
+                <div class="modal-card-visual">
+                    <div class="modal-card"></div>
+                </div>
+                <div class="modal-card-details">
+                    <h3 id="modalCardTitle">Card Name</h3>
+                    <p id="modalCardDesc">Card description goes here</p>
+                    <div class="modal-stats">
+                        <div class="stat"><span>Power:</span> <span id="modalPower">5</span></div>
+                        <div class="stat"><span>Cost:</span> <span id="modalCost">3</span></div>
+                        <div class="stat"><span>Type:</span> <span id="modalType">Yokai</span></div>
+                    </div>
+                    <button class="modal-action-btn" onclick="addToCollection()">
+                        Add to Collection
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Interactive Game Preview Modal -->
+    <div class="game-preview-modal" id="gamePreviewModal">
+        <div class="preview-content">
+            <button class="modal-close" onclick="closeGamePreview()">&times;</button>
+            <h2>Interactive Battle Preview</h2>
+            <div class="battle-preview">
+                <div class="preview-hand">
+                    <div class="preview-card flippable" onclick="flipCard(this)" data-tooltip="Click to flip">
+                        <div class="preview-card-inner">
+                            <div class="preview-card-front">
+                                <div class="card-back-pattern"></div>
+                            </div>
+                            <div class="preview-card-back">
+                                <h3>Kitsune</h3>
+                                <p>Fox Spirit</p>
+                                <div class="card-stats">
+                                    <span>⚔️ 5</span>
+                                    <span>❤️ 4</span>
+                                    <span>💎 3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="preview-card flippable" onclick="flipCard(this)" data-tooltip="Click to flip">
+                        <div class="preview-card-inner">
+                            <div class="preview-card-front">
+                                <div class="card-back-pattern"></div>
+                            </div>
+                            <div class="preview-card-back">
+                                <h3>Tanuki</h3>
+                                <p>Raccoon Demon</p>
+                                <div class="card-stats">
+                                    <span>⚔️ 3</span>
+                                    <span>❤️ 6</span>
+                                    <span>💎 2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="play-btn" onclick="playBattle()" data-tooltip="Start battle simulation">
+                    ▶ Play Battle
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="fab-menu" id="fabMenu">
+        <button class="fab-main" id="fabMain" onclick="toggleFabMenu()">
+            +
+        </button>
+        <button class="fab-item" onclick="openGamePreview()" data-tooltip="Game Preview">
+            🎮
+        </button>
+        <button class="fab-item" onclick="showNotification('Feature coming soon!', 'info')" data-tooltip="Achievements">
+            🏆
+        </button>
+        <button class="fab-item" onclick="scrollToSection('waitlist')" data-tooltip="Join Waitlist">
+            ⭐
+        </button>
     </div>
 
     <script>
@@ -2713,6 +3388,255 @@
         console.log('%c⚔️ KAMUI ⚔️', 'font-size: 50px; color: #8b5cf6; font-weight: bold; text-shadow: 0 0 20px #ff6b9d;');
         console.log('%cWelcome to the world of Yokai!', 'font-size: 18px; color: #ff6b9d;');
         console.log('%cTry the Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A', 'font-size: 14px; color: #4ecdc4;');
+
+        // ========== SOUND TOGGLE ==========
+        let soundEnabled = true;
+        const soundToggle = document.getElementById('soundToggle');
+
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundToggle.classList.toggle('muted');
+            soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
+            showNotification(soundEnabled ? 'Sound enabled' : 'Sound disabled', 'info');
+            
+            if (soundEnabled) {
+                playSound();
+            }
+        });
+
+        function playSound() {
+            if (!soundEnabled) return;
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+            
+            oscillator.frequency.value = Math.random() * 400 + 200;
+            oscillator.type = 'sine';
+            
+            gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+
+        // ========== THEME SWITCHER ==========
+        let darkTheme = true;
+        const themeSwitcher = document.getElementById('themeSwitcher');
+        const htmlElement = document.documentElement;
+
+        themeSwitcher.addEventListener('click', () => {
+            darkTheme = !darkTheme;
+            
+            if (darkTheme) {
+                htmlElement.style.filter = 'none';
+                themeSwitcher.textContent = '🌙';
+                showNotification('Dark mode enabled', 'info');
+            } else {
+                htmlElement.style.filter = 'invert(0.95) hue-rotate(180deg)';
+                themeSwitcher.textContent = '☀️';
+                showNotification('Light mode enabled', 'info');
+            }
+        });
+
+        // ========== FLOATING ACTION BUTTON MENU ==========
+        const fabMenu = document.getElementById('fabMenu');
+        const fabMain = document.getElementById('fabMain');
+
+        fabMain.addEventListener('click', toggleFabMenu);
+
+        function toggleFabMenu() {
+            fabMenu.classList.toggle('active');
+            fabMain.textContent = fabMenu.classList.contains('active') ? '✕' : '+';
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!fabMenu.contains(e.target)) {
+                fabMenu.classList.remove('active');
+                fabMain.textContent = '+';
+            }
+        });
+
+        // ========== TOAST NOTIFICATIONS ==========
+        function showNotification(message, type = 'info', duration = 3000) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            playSound();
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, duration);
+        }
+
+        // ========== CARD MODAL ==========
+        const cardModal = document.getElementById('cardModal');
+        const cardData = {
+            battle: {
+                title: 'Battle Spirit',
+                desc: 'A fierce Yokai warrior ready for combat. Deals extra damage in early game phases.',
+                power: 5,
+                cost: 3,
+                type: 'Creature',
+                icon: '⚔️'
+            },
+            esports: {
+                title: 'Tournament Champion',
+                desc: 'A legendary card designed for competitive play. Perfect for tournament decks.',
+                power: 7,
+                cost: 5,
+                type: 'Legend',
+                icon: '🏆'
+            },
+            collect: {
+                title: 'Rare Artifact',
+                desc: 'A collectible NFT card with unique properties. Own it on the blockchain.',
+                power: 4,
+                cost: 2,
+                type: 'Item',
+                icon: '💎'
+            }
+        };
+
+        function openCardModal(cardType) {
+            const card = cardData[cardType] || cardData.battle;
+            document.getElementById('modalCardTitle').textContent = card.title;
+            document.getElementById('modalCardDesc').textContent = card.desc;
+            document.getElementById('modalPower').textContent = card.power;
+            document.getElementById('modalCost').textContent = card.cost;
+            document.getElementById('modalType').textContent = card.type;
+            document.querySelector('.modal-card').textContent = card.icon;
+            
+            cardModal.classList.add('show');
+            playSound();
+        }
+
+        function closeCardModal() {
+            cardModal.classList.remove('show');
+        }
+
+        function addToCollection() {
+            const title = document.getElementById('modalCardTitle').textContent;
+            showNotification(`Added "${title}" to your collection!`, 'success');
+            closeCardModal();
+        }
+
+        // Click on game cards to open modal
+        document.querySelectorAll('.game-card').forEach((card, index) => {
+            const cardTypes = ['battle', 'esports', 'collect'];
+            card.style.cursor = 'pointer';
+            if (!card.onclick) {
+                card.addEventListener('click', () => {
+                    openCardModal(cardTypes[index] || 'battle');
+                });
+            }
+        });
+
+        // ========== GAME PREVIEW MODAL ==========
+        const gamePreviewModal = document.getElementById('gamePreviewModal');
+
+        function openGamePreview() {
+            gamePreviewModal.classList.add('show');
+            playSound();
+            showNotification('Interactive battle preview loaded!', 'info');
+        }
+
+        function closeGamePreview() {
+            gamePreviewModal.classList.remove('show');
+        }
+
+        function flipCard(element) {
+            element.classList.toggle('flipped');
+            playSound();
+        }
+
+        function playBattle() {
+            showNotification('⚔️ Battle simulation started! Full game coming soon.', 'success');
+            
+            setTimeout(() => {
+                showNotification('🏆 You won the battle! Great strategy!', 'success');
+            }, 1500);
+        }
+
+        // Close modals on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCardModal();
+                closeGamePreview();
+            }
+        });
+
+        // Close modals on outside click
+        cardModal.addEventListener('click', (e) => {
+            if (e.target === cardModal) closeCardModal();
+        });
+
+        gamePreviewModal.addEventListener('click', (e) => {
+            if (e.target === gamePreviewModal) closeGamePreview();
+        });
+
+        // ========== ENHANCED INTERACTIONS ==========
+        // Add click feedback to all buttons
+        document.querySelectorAll('button, a.cta-button, .launch-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                playSound();
+                
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.animation = 'rippleEffect 0.6s ease-out';
+                
+                btn.style.position = 'relative';
+                btn.style.overflow = 'hidden';
+                
+                const rect = btn.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = size + 'px';
+                ripple.style.height = size + 'px';
+                ripple.style.left = (btn.offsetWidth / 2 - size / 2) + 'px';
+                ripple.style.top = (btn.offsetHeight / 2 - size / 2) + 'px';
+                
+                btn.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple effect animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes rippleEffect {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Enhanced card hover effects
+        document.querySelectorAll('.card-item, .feature-card').forEach(card => {
+            card.addEventListener('mouseenter', playSound);
+        });
+
+        // ========== ANIMATIONS ON SCROLL ==========
+        const elementsToAnimate = document.querySelectorAll('[data-animate]');
+        const animationObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = entry.target.getAttribute('data-animate');
+                    animationObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        elementsToAnimate.forEach(el => animationObserver.observe(el));
     </script>
 </body>
 </html>
